@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hướng dẫn cài Bộ não thứ 2</title>
+<meta name="claude:search" content="Hướng dẫn từng bước cho người mới cài Bộ não thứ 2: kho ghi chú Obsidian do Claude Code viết và sắp xếp, chạy trong trình soạn thảo Antigravity. Người đọc tích vào từng bước khi làm xong, xem cách dùng hằng ngày và cách xử lý lỗi thường gặp. Trang sáng màu xanh đậm, in được ra PDF.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1416);--ink:light-dark(#14161a,#e6ecec);--mut:light-dark(#555b63,#9fb0b2);--ac:light-dark(#0b5d63,#5fc3c9);--zone:light-dark(#eef6f6,#13262a);--rule:light-dark(#d9dee2,#25373b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2{font-family:Lora,Georgia,serif;font-weight:600;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,5vw,48px)}
+h2{font-size:26px;margin:0 0 14px}
+a{color:var(--ac)}
+code{font:14px Consolas,monospace;background:var(--zone);padding:1px 5px;border-radius:3px;overflow-wrap:anywhere}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+header{background:var(--ac);color:#fff;padding:40px 0 34px}
+:root[data-theme=dark] header{color:#0d1416}
+header p{margin:12px 0 0;font-size:18px;max-width:62ch;opacity:.95}
+.map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:26px 0 0}
+.map div{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:14px}
+.map b{display:block;font-size:17px}
+.map span{font-size:14px;opacity:.9}
+.mid{text-align:center;margin-top:10px;font-size:14px;opacity:.95}
+section{padding:34px 0;border-bottom:1px solid var(--rule)}
+section:last-of-type{border:0}
+.lead{color:var(--mut);margin:0 0 18px;max-width:68ch}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{background:var(--zone);font-weight:600}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--rule)}
+ol.steps input{width:26px;height:26px;margin:2px 0 0 4px;accent-color:var(--ac);cursor:pointer}
+ol.steps label{cursor:pointer}
+ol.steps b{display:block;font-size:17px}
+ol.steps b::before{counter-increment:s;content:"Bước " counter(s) ". ";color:var(--ac)}
+li.done b,li.done label span{opacity:.5}
+.bar{display:flex;align-items:center;gap:12px;margin:0 0 10px;font-size:15px;color:var(--mut)}
+.bar i{flex:1;height:8px;background:var(--zone);border-radius:4px;overflow:hidden}
+.bar i s{display:block;height:100%;width:0;background:var(--ac);transition:width .3s}
+.prompt{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--zone);padding:14px;border-radius:8px;margin:10px 0 0}
+.prompt code{background:none;font:600 15px Inter,"Segoe UI",sans-serif;flex:1 1 260px}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border:0;border-radius:6px;background:var(--ac);color:var(--bg);cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+ul{padding-left:20px}ul li{margin:6px 0}
+.note{font-size:14px;color:var(--mut);margin-top:14px}
+@media(max-width:600px){.map{grid-template-columns:1fr}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:600}}
+@media(prefers-reduced-motion:reduce){.bar i s{transition:none}}
+@media print{
+  @page{size:A4;margin:14mm}
+  :root{color-scheme:light}
+  body{font-size:12.5px}
+  header{-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:22px 0}
+  .wrap{padding:0}
+  section{padding:16px 0;break-inside:auto}
+  ol.steps li,tr{break-inside:avoid}
+  h2{break-after:avoid;font-size:20px}
+  .bar,button{display:none}
+  ol.steps input{width:16px;height:16px}
+  a[href^=http]::after{content:" (" attr(href) ")";font-size:10px;color:#555;overflow-wrap:anywhere}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Hướng dẫn cài Bộ não thứ 2</h1>
+<p>Sau khoảng 30 phút, bạn có một kho ghi chú do AI tự viết và sắp xếp. Bạn đọc trên Obsidian, còn Claude lo phần viết. Làm lần lượt 9 bước bên dưới và tích vào từng bước khi xong.</p>
+<div class="map">
+<div><b>Obsidian</b><span>Nơi bạn đọc, xem sơ đồ liên kết và sửa nhỏ</span></div>
+<div><b>Một thư mục chung</b><span>Chứa toàn bộ ghi chú, nằm trên máy bạn</span></div>
+<div><b>Antigravity + Claude Code</b><span>Claude đọc tài liệu và viết thành trang</span></div>
+</div>
+<div class="mid">Hai phần mềm hai bên cùng mở một thư mục ở giữa, không cần kết nối gì thêm.</div>
+</div></header>
+
+<main class="wrap">
+<section id="chuan-bi">
+<h2>Chuẩn bị</h2>
+<table class="stack"><thead><tr><th>Cần có</th><th>Ghi chú</th></tr></thead><tbody>
+<tr><td>Máy tính Windows hoặc Mac</td><td>Có mạng ổn định</td></tr>
+<tr><td>Tài khoản Google</td><td>Để đăng nhập Antigravity</td></tr>
+<tr><td>Tài khoản Claude trả phí (Pro hoặc Max)</td><td>Claude Code cần gói trả phí, gói miễn phí không dùng được</td></tr>
+<tr><td>Prompt dựng bộ não</td><td><a href="https://docs.google.com/document/d/1x0pZWFO-qfDA7y9nFzd02KvtA5R_M7qLH_h-p_oMIs4/edit?usp=sharing">Mở tài liệu prompt</a>, lát nữa dán vào Claude</td></tr>
+</tbody></table>
+</section>
+
+<section id="cai-dat">
+<h2>Các bước cài đặt</h2>
+<div class="bar"><span id="cnt">0/9 bước</span><i><s id="fill"></s></i></div>
+<ol class="steps" id="steps"></ol>
+<p class="note">Từ lần sau chỉ cần mở Antigravity. Claude tự đọc file <code>CLAUDE.md</code> để nhớ luật của kho, không cần dán lại prompt.</p>
+</section>
+
+<section id="hang-ngay">
+<h2>Cách dùng hằng ngày</h2>
+<table class="stack"><thead><tr><th>Việc</th><th>Bạn làm gì</th><th>Câu lệnh mẫu</th></tr></thead><tbody>
+<tr><td>Nạp tài liệu</td><td>Chép file (bài viết, PDF, ghi chú) vào thư mục <code>raw</code></td><td>“Nạp file ten-file.md trong raw vào wiki”</td></tr>
+<tr><td>Hỏi đáp</td><td>Hỏi bằng tiếng Việt bình thường</td><td>“Tổng hợp những gì wiki có về chủ đề X”</td></tr>
+<tr><td>Rà soát</td><td>Làm định kỳ, khoảng mỗi tuần một lần</td><td>“Rà soát sức khoẻ wiki”</td></tr>
+</tbody></table>
+<p class="note">Mỗi lần chỉ nạp một tài liệu và đọc qua bản tóm tắt Claude viết. Câu trả lời hay thì bảo Claude “lưu lại thành trang”. Sửa vài chữ nhỏ thì sửa thẳng trong Obsidian cho đỡ tốn lượt dùng Claude.</p>
+</section>
+
+<section id="them">
+<h2>Cài thêm trong Obsidian (tuỳ chọn)</h2>
+<ul>
+<li><b>Lưu ảnh về máy:</b> Settings → Files and links, đặt “Attachment folder path” là <code>raw/assets</code>. Settings → Hotkeys, tìm “Download attachments for current file” và gán Ctrl+Shift+D.</li>
+<li><b>Obsidian Web Clipper:</b> tiện ích trình duyệt, lưu bài báo trên mạng thành file vào <code>raw</code> bằng một cú bấm.</li>
+<li><b>Graph view:</b> biểu tượng mạng nhện ở thanh bên trái Obsidian, xem các trang nối với nhau thế nào.</li>
+<li><b>Dataview, Marp:</b> plugin làm bảng tự động và làm slide từ ghi chú. Cài ở Settings → Community plugins.</li>
+</ul>
+</section>
+
+<section id="loi">
+<h2>Lỗi thường gặp</h2>
+<table class="stack"><thead><tr><th>Hiện tượng</th><th>Cách xử lý</th></tr></thead><tbody>
+<tr><td>Không tìm thấy Claude Code trong Extensions</td><td>Kiểm tra mạng, gõ lại đúng tên <code>Claude Code</code>, khởi động lại Antigravity</td></tr>
+<tr><td>Đăng nhập Claude báo lỗi gói</td><td>Tài khoản đang là gói miễn phí, cần nâng lên Pro hoặc Max</td></tr>
+<tr><td>Claude tạo file nhưng Obsidian không thấy</td><td>Antigravity đang mở nhầm thư mục: File → Open Folder, chọn lại đúng kho</td></tr>
+<tr><td>Claude không làm theo luật của kho</td><td>File <code>CLAUDE.md</code> phải nằm ngay thư mục gốc của kho, không nằm trong thư mục con</td></tr>
+<tr><td>Claude xin quyền liên tục</td><td>Bình thường: đọc yêu cầu rồi bấm cho phép</td></tr>
+</tbody></table>
+</section>
+</main>
+
+<script>
+{
+const P='Dựng bộ não thứ 2 theo hướng dẫn dưới đây, viết bằng tiếng Việt';
+const S=[
+['Cài Obsidian','Tải ở <a href="https://obsidian.md/download">obsidian.md/download</a> rồi cài như phần mềm bình thường.'],
+['Tạo kho ghi chú','Mở Obsidian, chọn “Create new vault”. Đặt tên (ví dụ <code>Bo Nao Thu 2</code>) và chọn nơi lưu trên máy, ví dụ ổ D. Ghi nhớ đường dẫn này.'],
+['Cài Antigravity','Tải ở <a href="https://antigravity.google">antigravity.google</a>, cài rồi đăng nhập bằng tài khoản Google.'],
+['Cài Claude Code vào Antigravity','Bấm biểu tượng Extensions (4 ô vuông) ở thanh bên trái. Gõ <code>Claude Code</code>, chọn bản của Anthropic, bấm Install.'],
+['Đăng nhập Claude','Bấm biểu tượng Claude vừa xuất hiện, chọn đăng nhập bằng tài khoản Claude và làm theo cửa sổ trình duyệt.'],
+['Mở kho ghi chú trong Antigravity','Vào File → Open Folder, chọn đúng thư mục đã tạo ở bước 2.'],
+['Dán prompt','Mở khung chat Claude, gõ câu dưới đây, rồi dán toàn bộ nội dung <a href="https://docs.google.com/document/d/1x0pZWFO-qfDA7y9nFzd02KvtA5R_M7qLH_h-p_oMIs4/edit?usp=sharing">tài liệu prompt</a> vào và gửi.<div class="prompt"><code>'+P+'</code><button type="button" id="cp">Chép câu này</button></div>'],
+['Trả lời câu hỏi của Claude','Claude hỏi bạn muốn lưu kiến thức về chủ đề gì: chọn gợi ý hoặc tự gõ. Khi Claude xin quyền tạo file, bấm cho phép.'],
+['Kiểm tra trong Obsidian','Quay lại Obsidian. Thấy các thư mục <code>raw</code>, <code>wiki</code> và file <code>CLAUDE.md</code> là thành công.']
+];
+const ol=document.getElementById('steps');
+let saved=[];try{saved=JSON.parse(localStorage.getItem('bn2-steps')||'[]')}catch(e){}
+ol.innerHTML=S.map((s,i)=>`<li${saved[i]?' class="done"':''}><input type="checkbox" id="st${i}"${saved[i]?' checked':''} aria-label="Xong bước ${i+1}"><label for="st${i}"><b>${s[0]}</b><span>${s[1]}</span></label></li>`).join('');
+const upd=()=>{const b=[...ol.querySelectorAll('input')].map(x=>x.checked);ol.querySelectorAll('li').forEach((l,i)=>l.classList.toggle('done',b[i]));const n=b.filter(Boolean).length;document.getElementById('cnt').textContent=n+'/9 bước'+(n===9?' · Xong!':'');document.getElementById('fill').style.width=(n/9*100)+'%';try{localStorage.setItem('bn2-steps',JSON.stringify(b))}catch(e){}};
+ol.addEventListener('change',upd);upd();
+const cp=document.getElementById('cp');
+cp.addEventListener('click',e=>{e.preventDefault();navigator.clipboard.writeText(P).then(()=>{cp.textContent='Đã chép'},()=>{cp.textContent='Hãy tự chép câu bên trái'})});
+}
+</script>
+</body>
+</html>
